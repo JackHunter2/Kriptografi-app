@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Proses</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+</head>
+<body data-page="result">
+<div class="page-backdrop"></div>
+<div class="page-grid"></div>
+
+<main class="container py-5">
+    <section class="result-hero glass-card p-4 p-md-5 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="eyebrow">{{ algorithm_info.label }}</span>
+                <h1 class="mt-2 mb-2">{{ operation_label }} selesai dengan sukses.</h1>
+                <p class="text-secondary mb-0">{{ algorithm_info.description }}</p>
+            </div>
+            <div class="text-end">
+                <div class="badge text-bg-light text-dark mb-2">{{ history_count }} riwayat tersimpan</div>
+                <div class="d-flex gap-2 justify-content-end flex-wrap">
+                    <button class="btn btn-outline-light" type="button" data-theme-toggle aria-label="Toggle theme">🌙</button>
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-light">Kembali</a>
+                    <a href="{{ url_for('history') }}" class="btn btn-primary">Riwayat</a>
+                </div>
+            </div>
+        </div>
+        <div class="result-stats mt-4">
+            <div class="stat-card">
+                <span>Algoritma</span>
+                <strong>{{ algorithm_info.label }}</strong>
+            </div>
+            <div class="stat-card">
+                <span>Operasi</span>
+                <strong>{{ operation_label }}</strong>
+            </div>
+            <div class="stat-card">
+                <span>Input</span>
+                <strong>{{ input_text|length }} karakter</strong>
+            </div>
+            <div class="stat-card">
+                <span>Langkah</span>
+                <strong>{{ detail_blocks|length if detail_blocks is not none else 0 }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="row g-4">
+        <div class="col-lg-7">
+            <div class="glass-card p-4 p-md-5 h-100">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                    <h2 class="section-title mb-0">Hasil akhir</h2>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-light btn-sm" type="button" data-copy-result data-copy-text="{{ result }}">Salin hasil</button>
+                        <button class="btn btn-outline-light btn-sm" type="button" data-download-result data-download-name="hasil-kriptografi.txt" data-download-text="{{ result }}">Unduh</button>
+                    </div>
+                </div>
+                <textarea class="form-control form-control-lg result-output" id="result-output" readonly rows="6">{{ result }}</textarea>
+                <div class="parameter-note mt-3">Teks hasil disimpan ke riwayat otomatis setelah proses selesai.</div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="glass-card p-4 p-md-5 h-100">
+                <h2 class="section-title mb-3">Langkah perhitungan</h2>
+                
+                {% if formula %}
+                <div class="formula-box mb-3">
+                    <div class="formula-icon">∑</div>
+                    <div>
+                        <div class="parameter-note mb-1">Rumus yang digunakan</div>
+                        <strong><span class="math-expression" data-tex="{{ formula|e }}">{{ formula }}</span></strong>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if algorithm == 'hill' and matrix_rows %}
+                <div class="required-block mb-4">
+                    <div class="section-subtitle fw-semibold mb-2">Hill Cipher: matriks dan matrix multiplication</div>
+                    <div class="parameter-note mb-2">Matriks kunci</div>
+                    <div class="matrix-grid">
+                        {% for row in matrix_rows %}
+                        {% set r = loop.index0 %}
+                        <div class="matrix-row" data-matrix-row="{{ r }}" style="grid-template-columns: repeat({{ row['values']|length }}, minmax(0, 1fr));">
+                            {% for value in row['values'] %}
+                            <span class="matrix-cell" data-matrix-row="{{ r }}" data-matrix-col="{{ loop.index0 }}">{{ value }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="parameter-note mt-2">Teks dibagi menjadi blok {{ block_size }} huruf: {{ prepared_text }}</div>
+                    <div class="parameter-note mt-1">Rumus: C = K x P mod 26</div>
+                </div>
+                {% endif %}
+
+                {% if algorithm == 'playfair' and matrix_rows %}
+                <div class="required-block mb-4">
+                    <div class="section-subtitle fw-semibold mb-2">Playfair Cipher: tabel 5x5 dan proses pairing huruf</div>
+                    <div class="parameter-note mb-2">Tabel 5x5 Playfair</div>
+                    <div class="matrix-grid playfair-grid">
+                        {% for row in matrix_rows %}
+                        <div class="matrix-row" data-matrix-row="{{ row['row_index'] - 1 }}" style="grid-template-columns: repeat({{ row['values']|length }}, minmax(0, 1fr));">
+                            {% for value in row['values'] %}
+                            <span class="matrix-cell" data-matrix-row="{{ row['row_index'] - 1 }}" data-matrix-col="{{ loop.index0 }}">{{ value }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="parameter-note mt-2">Pasangan huruf: {{ pairs|join(', ') }}</div>
+                    <div class="parameter-note mt-1">Aturan pairing ditampilkan pada setiap langkah di bawah.</div>
+                </div>
+                {% endif %}
+
+                {% if detail_blocks %}
+                <div class="step-stack">
+                    {% for step in detail_blocks %}
+                    <div class="step-item" data-step-index="{{ loop.index0 }}" {% if step.get('positions') %}data-positions='{{ step.positions|tojson }}'{% endif %}>
+                        <span class="step-index">{{ loop.index }}</span>
+                        <div class="step-content">
+                            <div class="fw-semibold">
+                                {% if step.get('tex') and algorithm != 'hill' %}
+                                    <span class="math-expression" data-tex="{{ step.tex|e }}">{{ step.tex }}</span>
+                                {% elif algorithm != 'hill' %}
+                                    {{ step.expression }}
+                                {% else %}
+                                    <!-- Hill main expression rendered in the collapsible detail block below -->
+                                {% endif %}
+                            </div>
+                            {% if algorithm == 'hill' %}
+                            <div class="parameter-note mb-2">Matriks kunci</div>
+                            <div class="matrix-grid small-matrix mb-2">
+                                {% for row in step.matrix %}
+                                <div class="matrix-row" style="grid-template-columns: repeat({{ row|length }}, minmax(0, 1fr));">
+                                    {% for v in row %}
+                                    <span class="matrix-cell small">{{ v }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="parameter-note mb-2">Vektor</div>
+                            <div class="mb-3"><span class="badge bg-secondary">{% for v in step.vector %}{{ v }} {% endfor %}</span></div>
+
+                            <div class="hill-block mt-2 text-center">
+                                <div class="matrix-and-result d-flex flex-column gap-2 align-items-center">
+                                    <div class="math-expression math-inline" data-tex="{{ step.tex|e }}">{{ step.tex }}</div>
+                                    <div class="math-result small">→ <strong>{{ step.output }}</strong></div>
+                                </div>
+                                <details class="mt-3 hill-details">
+                                    <summary class="small">Lihat perhitungan detail <span class="caret">▶</span></summary>
+                                    <div class="hill-equations mt-3">
+                                        {% for tex in step.row_equations_tex %}
+                                        <div class="math-expression math-display" data-tex="{{ tex|e }}">{{ tex }}</div>
+                                        {% endfor %}
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="mt-3">Hasil modulo: {% for v in step.mod_rows %}<span class="badge mod-badge">{{ v }}</span> {% endfor %}</div>
+                            {% endif %}
+                            {% if step.get('pair') and algorithm != 'hill' %}
+                            <small class="d-block text-secondary">Pasangan: {{ step.pair }} | Aturan: {{ step.rule }} | Posisi: {{ step.positions }}</small>
+                            {% endif %}
+                            {% if step.get('key_char') %}
+                            <small class="d-block text-secondary">Kunci: {{ step.key_char }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">Tidak ada langkah tambahan yang ditampilkan untuk proses ini.</div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true" data-copy-toast>
+        <div class="d-flex">
+            <div class="toast-body">Hasil berhasil disalin.</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

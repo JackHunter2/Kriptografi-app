@@ -1,0 +1,751 @@
+[
+  {
+    "timestamp": "2026-05-24 22:39:18",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:39:10",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 22:38:10",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 22:37:45",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 22:37:01",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 22:35:04",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 22:30:23",
+    "algorithm": "playfair",
+    "operation": "decrypt",
+    "text": "LHEZCBVGTDEW",
+    "result": "HELXLOWORLDX"
+  },
+  {
+    "timestamp": "2026-05-24 22:30:11",
+    "algorithm": "playfair",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "LHEZCBVGTDEW"
+  },
+  {
+    "timestamp": "2026-05-24 22:30:03",
+    "algorithm": "hill",
+    "operation": "decrypt",
+    "text": "IIXPJAKZLLYV",
+    "result": "HELLOWORLDXX"
+  },
+  {
+    "timestamp": "2026-05-24 22:29:49",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:29:39",
+    "algorithm": "affine",
+    "operation": "decrypt",
+    "text": "RCLLA OAPLX",
+    "result": "HELLO WORLD"
+  },
+  {
+    "timestamp": "2026-05-24 22:29:29",
+    "algorithm": "affine",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RCLLA OAPLX"
+  },
+  {
+    "timestamp": "2026-05-24 22:29:12",
+    "algorithm": "vigenere",
+    "operation": "decrypt",
+    "text": "RVTAH KYITS",
+    "result": "HELLO WORLD"
+  },
+  {
+    "timestamp": "2026-05-24 22:28:59",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 22:28:46",
+    "algorithm": "caesar",
+    "operation": "decrypt",
+    "text": "KHOOR ZRUOG",
+    "result": "HELLO WORLD"
+  },
+  {
+    "timestamp": "2026-05-24 22:28:32",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 22:28:05",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:27:51",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:26:00",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:21:18",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:17:13",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:14:12",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:10:11",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:10:03",
+    "algorithm": "affine",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RCLLA OAPLX"
+  },
+  {
+    "timestamp": "2026-05-24 22:09:54",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 22:09:46",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 22:09:37",
+    "algorithm": "playfair",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "LHEZCBVGTDEW"
+  },
+  {
+    "timestamp": "2026-05-24 22:09:27",
+    "algorithm": "playfair",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "LHEZCBVGTDEW"
+  },
+  {
+    "timestamp": "2026-05-24 22:06:27",
+    "algorithm": "playfair",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "LHEZCBVGTDEW"
+  },
+  {
+    "timestamp": "2026-05-24 22:06:18",
+    "algorithm": "affine",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RCLLA OAPLX"
+  },
+  {
+    "timestamp": "2026-05-24 22:06:04",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 22:05:57",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 22:03:26",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:01:33",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:01:23",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:01:19",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 22:00:04",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 21:59:07",
+    "algorithm": "playfair",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "LHEZCBVGTDEW"
+  },
+  {
+    "timestamp": "2026-05-24 21:58:46",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 21:58:32",
+    "algorithm": "affine",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RCLLA OAPLX"
+  },
+  {
+    "timestamp": "2026-05-24 21:58:26",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 21:58:20",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 21:57:11",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 21:57:04",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 21:56:23",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 21:56:12",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 21:56:04",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 21:55:51",
+    "algorithm": "playfair",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "LHEZCBVGTDEW"
+  },
+  {
+    "timestamp": "2026-05-24 21:54:54",
+    "algorithm": "playfair",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "LHEZCBVGTDEW"
+  },
+  {
+    "timestamp": "2026-05-24 21:54:39",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 21:54:25",
+    "algorithm": "affine",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RCLLA OAPLX"
+  },
+  {
+    "timestamp": "2026-05-24 21:54:17",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 21:53:43",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 21:53:14",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 21:52:49",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 21:50:31",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 21:49:39",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 21:49:30",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 21:49:23",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 21:49:11",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 21:48:17",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 21:48:09",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 21:47:15",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 21:47:05",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-24 21:46:49",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-24 21:45:02",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-24 21:44:51",
+    "algorithm": "playfair",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "LHEZCBVGTDEW"
+  },
+  {
+    "timestamp": "2026-05-24 21:40:22",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-21 23:31:04",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-21 23:27:46",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-21 23:18:22",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "",
+    "result": ""
+  },
+  {
+    "timestamp": "2026-05-21 23:07:26",
+    "algorithm": "affine",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RCLLA OAPLX"
+  },
+  {
+    "timestamp": "2026-05-21 23:07:14",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-21 23:07:05",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-21 23:06:55",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-21 23:04:43",
+    "algorithm": "playfair",
+    "operation": "decrypt",
+    "text": "LHEZCBVGTDEW",
+    "result": "HELXLOWORLDX"
+  },
+  {
+    "timestamp": "2026-05-21 23:04:29",
+    "algorithm": "playfair",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "LHEZCBVGTDEW"
+  },
+  {
+    "timestamp": "2026-05-21 23:03:52",
+    "algorithm": "affine",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RCLLA OAPLX"
+  },
+  {
+    "timestamp": "2026-05-21 23:03:39",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-21 23:03:13",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-21 23:02:39",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-21 23:02:29",
+    "algorithm": "hill",
+    "operation": "decrypt",
+    "text": "IIXPJAKZLLYV",
+    "result": "HELLOWORLDXX"
+  },
+  {
+    "timestamp": "2026-05-21 23:02:17",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-21 23:02:02",
+    "algorithm": "hill",
+    "operation": "decrypt",
+    "text": "SRCORJWQIITW",
+    "result": "VZYGHVOAONDU"
+  },
+  {
+    "timestamp": "2026-05-21 23:01:06",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "PAYMOREMONEY",
+    "result": "SRCORJWQIITW"
+  },
+  {
+    "timestamp": "2026-05-21 23:00:15",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "PPHKGWWXRW"
+  },
+  {
+    "timestamp": "2026-05-21 22:58:55",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "IIXPJAKZLLYV"
+  },
+  {
+    "timestamp": "2026-05-21 22:49:36",
+    "algorithm": "affine",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RCLLA OAPLX"
+  },
+  {
+    "timestamp": "2026-05-21 22:49:09",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-21 22:48:57",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-21 22:48:49",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "HIOZEIPJQL"
+  },
+  {
+    "timestamp": "2026-05-21 22:43:36",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "BLOCK BASED ENCRYPTION",
+    "result": "KFWMHZCMVXZVFLNTDADP"
+  },
+  {
+    "timestamp": "2026-05-21 22:40:36",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "BLOCK BASED ENCRYPTION",
+    "result": "KFWMHZCMVXZVFLNTDADP"
+  },
+  {
+    "timestamp": "2026-05-21 22:40:15",
+    "algorithm": "playfair",
+    "operation": "encrypt",
+    "text": "BELAJAR KRIPTOGRAFI KLASIK",
+    "result": "ALEBAEIRIPTKGAIGAPTCFQPR"
+  },
+  {
+    "timestamp": "2026-05-21 22:38:10",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "BLOCK BASED ENCRYPTION",
+    "result": "KFWMHZCMVXZVFLNTDADP"
+  },
+  {
+    "timestamp": "2026-05-21 22:38:01",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "BLOCK BASED ENCRYPTION",
+    "result": "KFWMHZCMVXZVFLNTDADP"
+  },
+  {
+    "timestamp": "2026-05-21 22:31:34",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "BLOCK BASED ENCRYPTION",
+    "result": "KFWMHZCMVXZVFLNTDADP"
+  },
+  {
+    "timestamp": "2026-05-21 22:30:25",
+    "algorithm": "affine",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RCLLA OAPLX"
+  },
+  {
+    "timestamp": "2026-05-21 22:30:16",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-21 22:30:10",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-21 22:30:06",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "",
+    "result": ""
+  },
+  {
+    "timestamp": "2026-05-21 22:26:26",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "BELAJAR KRIPTOGRAFI KLASIK",
+    "result": "EHODMDU NULSWRJUDIL NODVLN"
+  },
+  {
+    "timestamp": "2026-05-21 22:23:24",
+    "algorithm": "hill",
+    "operation": "encrypt",
+    "text": "BELAJAR KRIPTOGRAFI KLASIK",
+    "result": "PWHWYQDGXWYVIGZINYLXCMCO"
+  },
+  {
+    "timestamp": "2026-05-21 22:21:19",
+    "algorithm": "affine",
+    "operation": "encrypt",
+    "text": "BELAJAR KRIPTOGRAFI KLASIK",
+    "result": "NCLIBIP GPWFZAMPIHW GLIUWG"
+  },
+  {
+    "timestamp": "2026-05-21 22:20:53",
+    "algorithm": "vigenere",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "RVTAH KYITS"
+  },
+  {
+    "timestamp": "2026-05-21 22:20:24",
+    "algorithm": "caesar",
+    "operation": "encrypt",
+    "text": "HELLO WORLD",
+    "result": "KHOOR ZRUOG"
+  },
+  {
+    "timestamp": "2026-05-21 22:19:56",
+    "algorithm": "caesar",
+    "operation": "decrypt",
+    "text": "aulia",
+    "result": "xrifx"
+  }
+]

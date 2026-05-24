@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kriptografi Klasik Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-page="index">
+<div class="page-backdrop"></div>
+<div class="page-grid"></div>
+
+<nav class="navbar navbar-expand-lg navbar-dark py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">KriptoStudio</a>
+        <div class="ms-auto d-flex gap-2">
+            <a href="{{ url_for('history') }}" class="btn btn-outline-light btn-sm">Riwayat</a>
+            <button class="btn btn-outline-light btn-sm" type="button" data-theme-toggle aria-label="Toggle theme">🌙</button>
+            <button class="btn btn-light btn-sm" type="button" data-scroll-target="#calculator">Mulai</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container pb-5">
+    <section class="hero-shell mb-4">
+        <div class="hero-copy">
+            <span class="eyebrow">Simulasi interaktif kriptografi klasik</span>
+            <h1>Belajar enkripsi dengan tampilan yang lebih hidup, jelas, dan mudah dieksplorasi.</h1>
+            <p>Uji Caesar, Vigenere, Affine, Hill, dan Playfair dalam satu studio yang mendukung langkah perhitungan, riwayat proses, salin hasil, dan berbagai contoh cepat.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <a href="#calculator" class="btn btn-primary btn-lg">Buka kalkulator</a>
+                <a href="{{ url_for('history') }}" class="btn btn-outline-light btn-lg">Lihat riwayat</a>
+            </div>
+            <div class="hero-metrics mt-4">
+                <div class="metric-card">
+                    <strong>{{ algorithms|length }}</strong>
+                    <span>Algoritma tersedia</span>
+                </div>
+                <div class="metric-card">
+                    <strong>{{ history_count }}</strong>
+                    <span>Entri riwayat</span>
+                </div>
+                <div class="metric-card">
+                    <strong>Live</strong>
+                    <span>Preview parameter</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-panel glass-card">
+            <div class="panel-header d-flex justify-content-between align-items-center">
+                <span class="panel-label">Algoritma aktif</span>
+                <span class="badge text-bg-light text-dark">Interactive</span>
+            </div>
+            <h2 id="algorithm-title" class="mt-3">Caesar Cipher</h2>
+            <p id="algorithm-description" class="panel-text">Pergeseran alfabet sederhana yang mudah dipahami dan cepat untuk demonstrasi dasar.</p>
+            <div class="panel-list" id="algorithm-strength">Sangat cocok untuk belajar konsep shift dan modulo.</div>
+            <div class="mini-stack mt-4">
+                {% for key, item in algorithms.items() %}
+                <article class="mini-chip" data-algorithm-chip data-algorithm="{{ key }}">
+                    <span>{{ item.label }}</span>
+                    <small>{{ item.strength }}</small>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {% if error %}
+    <div class="alert alert-danger border-0 shadow-sm mb-4">{{ error }}</div>
+    {% endif %}
+
+    <section class="row g-4 align-items-start" id="calculator">
+        <div class="col-lg-8">
+            <form action="{{ url_for('process') }}" method="POST" class="glass-card p-4 p-md-5 shadow-panel" id="crypto-form" data-crypto-form>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                    <div>
+                        <h2 class="section-title mb-1">Kalkulator pesan</h2>
+                        <p class="section-subtitle mb-0">Pilih algoritma, isi parameter, lalu lihat hasil dan langkahnya secara langsung.</p>
+                    </div>
+                    <div class="badge soft-badge">History aktif: {{ history_count }}</div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Pilih algoritma</label>
+                        <select class="form-select form-select-lg" name="algorithm" id="algorithm" data-algorithm-select>
+                            {% for key, item in algorithms.items() %}
+                            <option value="{{ key }}" {% if selected_algorithm == key %}selected{% endif %}>{{ item.label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Operasi</label>
+                        <select class="form-select form-select-lg" name="operation" id="operation" data-operation-select>
+                            <option value="encrypt" {% if selected_operation == 'encrypt' %}selected{% endif %}>Enkripsi</option>
+                            <option value="decrypt" {% if selected_operation == 'decrypt' %}selected{% endif %}>Dekripsi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label class="form-label mb-0" for="text">Teks input</label>
+                        <span class="char-counter" data-char-counter>0 karakter</span>
+                    </div>
+                    <textarea class="form-control form-control-lg" name="text" id="text" rows="6" placeholder="Tulis pesan yang ingin diproses...">{{ form_data.get('text', '') }}</textarea>
+                    <div class="helper-row mt-2 d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-light btn-sm" type="button" data-sample-target="#text" data-sample="{{ sample_texts[selected_algorithm] }}">Isi contoh</button>
+                        <button class="btn btn-outline-light btn-sm" type="button" data-sample-target="#text" data-sample="BELAJAR KRIPTOGRAFI KLASIK">Contoh umum</button>
+                        <button class="btn btn-outline-light btn-sm" type="reset" data-reset-form>Bersihkan</button>
+                    </div>
+                </div>
+
+                <div class="algorithm-panels mt-4">
+                    <div class="algorithm-panel {% if selected_algorithm != 'caesar' %}d-none{% endif %}" data-algorithm-panel="caesar">
+                        <div class="panel-card-title">Caesar Cipher</div>
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-6">
+                                <label class="form-label">Shift / key</label>
+                                <input type="number" class="form-control form-control-lg" name="caesar_key" value="{{ form_data.get('caesar_key', 3) }}" min="1" max="25">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="parameter-note">Gunakan angka 1-25 untuk menggeser alfabet.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-panel {% if selected_algorithm != 'vigenere' %}d-none{% endif %}" data-algorithm-panel="vigenere">
+                        <div class="panel-card-title">Vigenere Cipher</div>
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-6">
+                                <label class="form-label">Kata kunci</label>
+                                <input type="text" class="form-control form-control-lg" name="vigenere_key" value="{{ form_data.get('vigenere_key', 'KRIPTO') }}" placeholder="Masukkan kata kunci">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="parameter-note">Huruf non-abjad diabaikan saat kunci dibentuk.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-panel {% if selected_algorithm != 'affine' %}d-none{% endif %}" data-algorithm-panel="affine">
+                        <div class="panel-card-title">Affine Cipher</div>
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-6">
+                                <label class="form-label">Parameter a</label>
+                                <input type="number" class="form-control form-control-lg" name="affine_a" value="{{ form_data.get('affine_a', 5) }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Parameter b</label>
+                                <input type="number" class="form-control form-control-lg" name="affine_b" value="{{ form_data.get('affine_b', 8) }}">
+                            </div>
+                        </div>
+                        <div class="parameter-note mt-2">Nilai a harus koprima dengan 26 agar dekripsi bisa dibalik.</div>
+                    </div>
+
+                    <div class="algorithm-panel {% if selected_algorithm != 'hill' %}d-none{% endif %}" data-algorithm-panel="hill">
+                        <div class="panel-card-title">Hill Cipher</div>
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-8">
+                                <label class="form-label">Matriks NxN</label>
+                                <input type="text" class="form-control form-control-lg" name="hill_key" value="{{ form_data.get('hill_key', '17,17,5,21,18,21,2,2,19') }}" placeholder="4,9,15,16 atau 17,17,5,21,18,21,2,2,19">
+                            </div>
+                            <div class="col-md-4">
+                                <div class="parameter-note">Jumlah angka harus kuadrat sempurna</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-panel {% if selected_algorithm != 'playfair' %}d-none{% endif %}" data-algorithm-panel="playfair">
+                        <div class="panel-card-title">Playfair Cipher</div>
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-8">
+                                <label class="form-label">Kunci kata</label>
+                                <input type="text" class="form-control form-control-lg" name="playfair_key" value="{{ form_data.get('playfair_key', 'KRIPTOGRAFI') }}" placeholder="Kunci kata">
+                            </div>
+                            <div class="col-md-4">
+                                <div class="parameter-note">Huruf J disatukan ke I.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">Proses pesan</button>
+                    <a href="{{ url_for('history') }}" class="btn btn-outline-light btn-lg">Buka riwayat</a>
+                </div>
+            </form>
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="glass-card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="mini-title mb-0">Pintasan cepat</h3>
+                    <span class="badge text-bg-light text-dark">Live</span>
+                </div>
+                <div class="quick-actions d-grid gap-2">
+                    <button class="quick-action" type="button" data-sample-target="#text" data-sample="SANDI MODERN">Sandi modern</button>
+                    <button class="quick-action" type="button" data-sample-target="#text" data-sample="ALGORITMA KRIPTOGRAFI">Algoritma</button>
+                    <button class="quick-action" type="button" data-sample-target="#text" data-sample="MATEMATIKA DAN PESAN">Matematika</button>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 mb-4">
+                <h3 class="mini-title">Fitur yang tersedia</h3>
+                <ul class="feature-list">
+                    <li>Hasil enkripsi dan dekripsi dengan langkah perhitungan.</li>
+                    <li>Riwayat proses dengan timestamp dan statistik sederhana.</li>
+                    <li>Salin hasil dan unduh output dari halaman hasil.</li>
+                    <li>Pencarian cepat pada halaman riwayat.</li>
+                    <li>Contoh teks instan untuk percobaan cepat.</li>
+                </ul>
+            </div>
+
+            <div class="glass-card p-4">
+                <h3 class="mini-title mb-3">Riwayat terbaru</h3>
+                {% if recent_history %}
+                <div class="recent-stack">
+                    {% for item in recent_history %}
+                    <div class="recent-item">
+                        <div class="d-flex justify-content-between gap-2">
+                            <strong>{{ algorithms[item.algorithm].label if item.algorithm in algorithms else item.algorithm }}</strong>
+                            <span class="badge text-bg-dark">{{ item.operation }}</span>
+                        </div>
+                        <small>{{ item.timestamp }}</small>
+                        <p class="mb-0 text-break">{{ item.result }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-secondary mb-0">Belum ada riwayat proses.</p>
+                {% endif %}
+            </div>
+        </aside>
+    </section>
+</main>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true" data-copy-toast>
+        <div class="d-flex">
+            <div class="toast-body">Hasil berhasil disalin.</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
