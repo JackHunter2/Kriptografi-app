@@ -18,6 +18,8 @@ html {
 
 body {
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     color: var(--text);
     font-family: 'Inter', sans-serif;
     background:
@@ -75,6 +77,26 @@ main,
 nav {
     position: relative;
     z-index: 1;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.site-footer {
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.site-footer-text {
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    font-size: 0.92rem;
+}
+
+body[data-theme="light"] .site-footer-text {
+    color: rgba(11,18,32,0.62);
 }
 
 .navbar-brand,
